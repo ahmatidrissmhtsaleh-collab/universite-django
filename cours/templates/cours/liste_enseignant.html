@@ -1,0 +1,21 @@
+<!DOCTYPE html> 
+<html> 
+<head> 
+<title>Liste des enseignant</title> 
+</head> 
+<body> 
+<h1>Liste des enseignant</h1> 
+<p>Utilisateur connecté : {{ user.username }}</p> 
+<a href="{% url 'ajouter_enseignant' %}">Ajouter un enseignant</a> 
+<a href="{% url 'deconnexion' %}">Se déconnecter</a> 
+<ul> 
+{% for c in enseignant %} 
+<li> 
+{{ c.nom }} - {{ c.specialite }}
+<a href="{% url 'modifier_enseignant' c.id %}">Modifier</a> 
+<a href="{% url 'supprimer_enseignant' c.id %}">Supprimer</a> 
+</li> 
+{% endfor %} 
+</ul> 
+</body> 
+</html> 
